@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Ovos WAEsteves - Ovos frescos do campo para sua mesa. Entrega em Praia Grande e Litoral Paulista. Startup em busca de investimentos.">
+    <meta name="theme-color" content="#FF6B00">
+    <title>Ovos WAEsteves | Ovos Frescos do Campo - Entrega no Litoral Paulista</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --primary: #FF6B00; --primary-dark: #E55A00; --secondary: #2D3436; --accent: #FFD700; --light: #FFF8F0; --white: #FFFFFF; --gray: #636E72; --light-gray: #F5F5F5; --success: #00B894; --shadow: 0 10px 40px rgba(0,0,0,0.1); --shadow-hover: 0 20px 60px rgba(0,0,0,0.15); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(--secondary); overflow-x: hidden; line-height: 1.6; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--light); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .animate { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .animate.visible { opacity: 1; transform: translateY(0); }
+        header { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.05); transition: all 0.3s ease; }
+        header.scrolled { box-shadow: 0 5px 30px rgba(0,0,0,0.1); }
+        nav { max-width: 1400px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+        .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; animation: float 3s ease-in-out infinite; }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; color: var(--secondary); }
+        .logo-text span { color: var(--primary); }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--secondary); font-weight: 500; font-size: 0.95rem; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+        .cart-btn { position: relative; background: var(--primary); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; box-shadow: 0 4px 15px rgba(255,107,0,0.3); }
+        .cart-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,107,0,0.4); }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: var(--secondary); color: white; width: 22px; height: 22px; border-radius: 50%; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
+        .mobile-menu { display: none; font-size: 1.5rem; cursor: pointer; color: var(--secondary); }
+        .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 2rem 4rem; background: linear-gradient(135deg, var(--light) 0%, #fff 50%, var(--light) 100%); position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 800px; height: 800px; background: radial-gradient(circle, rgba(255,107,0,0.1) 0%, transparent 70%); border-radius: 50%; }
+        .hero-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; width: 100%; }
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; color: var(--secondary); }
+        .hero-content h1 span { color: var(--primary); }
+        .hero-content p { font-size: 1.2rem; color: var(--gray); margin-bottom: 2rem; max-width: 500px; }
+        .hero-badges { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .badge { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: white; border-radius: 50px; font-size: 0.85rem; font-weight: 500; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .badge i { color: var(--primary); }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn { padding: 1rem 2.5rem; border-radius: 50px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; border: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 10px 30px rgba(255,107,0,0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255,107,0,0.4); }
+        .btn-secondary { background: white; color: var(--secondary); border: 2px solid var(--secondary); }
+        .btn-secondary:hover { background: var(--secondary); color: white; transform: translateY(-3px); }
+        .btn-whatsapp { background: #25D366; color: white; box-shadow: 0 10px 30px rgba(37,211,102,0.3); }
+        .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,211,102,0.4); }
+        .hero-image { position: relative; display: flex; justify-content: center; align-items: center; }
+        .hero-egg { width: 100%; max-width: 500px; height: 500px; background: linear-gradient(135deg, #FFE4CC, #FFD4A8); border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 8rem; box-shadow: var(--shadow-hover); animation: float 6s ease-in-out infinite; }
+        .floating-card { position: absolute; background: white; padding: 1rem 1.5rem; border-radius: 15px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 0.8rem; animation: float 4s ease-in-out infinite; }
+        .floating-card.card-1 { top: 10%; left: -10%; animation-delay: 0s; }
+        .floating-card.card-2 { bottom: 20%; right: -5%; animation-delay: 1s; }
+        .floating-card i { font-size: 1.5rem; color: var(--primary); }
+        .floating-card div { font-size: 0.9rem; }
+        .floating-card strong { display: block; font-size: 1.1rem; color: var(--secondary); }
+        .investors { padding: 6rem 2rem; background: var(--secondary); color: white; position: relative; overflow: hidden; }
+        .investors-container { max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 1rem; }
+        .section-header p { font-size: 1.1rem; opacity: 0.8; max-width: 600px; margin: 0 auto; }
+        .investor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .investor-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 2.5rem; text-align: center; transition: all 0.3s; }
+        .investor-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.08); border-color: var(--primary); }
+        .investor-card .icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.8rem; }
+        .investor-card h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+        .investor-card p { font-size: 0.95rem; opacity: 0.8; line-height: 1.7; }
+        .metric { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin: 1rem 0; }
+        .products { padding: 6rem 2rem; background: var(--light); }
+        .products-container { max-width: 1400px; margin: 0 auto; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+        .product-card { background: white; border-radius: 25px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s; position: relative; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .product-badge { position: absolute; top: 1rem; left: 1rem; background: var(--primary); color: white; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; z-index: 2; }
+        .product-badge.organic { background: var(--success); }
+        .product-image { height: 250px; background: linear-gradient(135deg, #FFF8F0, #FFE4CC); display: flex; align-items: center; justify-content: center; font-size: 5rem; position: relative; overflow: hidden; }
+        .product-image::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 50%; background: linear-gradient(to top, rgba(0,0,0,0.05), transparent); }
+        .product-info { padding: 1.8rem; }
+        .product-info h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .product-info p { color: var(--gray); font-size: 0.9rem; margin-bottom: 1rem; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .price { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .price span { font-size: 0.9rem; color: var(--gray); font-weight: 400; }
+        .quantity-control { display: flex; align-items: center; gap: 0.8rem; background: var(--light-gray); border-radius: 50px; padding: 0.3rem; }
+        .quantity-control button { width: 35px; height: 35px; border-radius: 50%; border: none; background: white; cursor: pointer; font-size: 1rem; color: var(--secondary); transition: all 0.2s; }
+        .quantity-control button:hover { background: var(--primary); color: white; }
+        .quantity-control span { font-weight: 600; min-width: 20px; text-align: center; }
+        .how-it-works { padding: 6rem 2rem; background: white; }
+        .steps-container { max-width: 1400px; margin: 0 auto; }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-top: 3rem; }
+        .step { text-align: center; position: relative; }
+        .step-number { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: white; margin: 0 auto 1.5rem; position: relative; }
+        .step:not(:last-child) .step-number::after { content: ''; position: absolute; top: 50%; right: -100%; width: 100%; height: 3px; background: linear-gradient(to right, var(--primary), transparent); transform: translateY(-50%); }
+        .step h3 { font-size: 1.2rem; margin-bottom: 0.8rem; }
+        .step p { color: var(--gray); font-size: 0.95rem; }
+        .delivery { padding: 6rem 2rem; background: linear-gradient(135deg, var(--light), white); }
+        .delivery-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .delivery-info h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .delivery-info p { color: var(--gray); margin-bottom: 2rem; font-size: 1.1rem; }
+        .delivery-features { display: flex; flex-direction: column; gap: 1.2rem; }
+        .feature { display: flex; align-items: center; gap: 1rem; }
+        .feature i { width: 50px; height: 50px; background: white; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .feature div strong { display: block; color: var(--secondary); }
+        .feature div span { color: var(--gray); font-size: 0.9rem; }
+        .delivery-map { background: white; border-radius: 25px; padding: 2rem; box-shadow: var(--shadow); }
+        .map-placeholder { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); border-radius: 20px; height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; position: relative; overflow: hidden; }
+        .map-placeholder i { font-size: 4rem; color: var(--success); }
+        .map-placeholder p { font-weight: 600; color: var(--secondary); }
+        .cities-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; justify-content: center; }
+        .city-tag { background: var(--light); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; color: var(--secondary); border: 1px solid #e0e0e0; }
+        .testimonials { padding: 6rem 2rem; background: white; }
+        .testimonials-container { max-width: 1400px; margin: 0 auto; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .testimonial-card { background: var(--light); border-radius: 20px; padding: 2rem; position: relative; }
+        .testimonial-card::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--primary); opacity: 0.3; position: absolute; top: 10px; left: 20px; }
+        .stars { color: var(--accent); margin-bottom: 1rem; }
+        .testimonial-text { font-style: italic; margin-bottom: 1.5rem; color: var(--secondary); position: relative; z-index: 1; }
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+        .author-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+        .author-info strong { display: block; color: var(--secondary); }
+        .author-info span { font-size: 0.85rem; color: var(--gray); }
+        .contact { padding: 6rem 2rem; background: var(--secondary); color: white; }
+        .contact-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .contact-info p { opacity: 0.8; margin-bottom: 2rem; }
+        .contact-methods { display: flex; flex-direction: column; gap: 1.5rem; }
+        .contact-method { display: flex; align-items: center; gap: 1rem; }
+        .contact-method i { width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--primary); }
+        .contact-form { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 25px; padding: 2.5rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.9; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 1rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; background: rgba(255,255,255,0.05); color: white; font-family: 'Poppins', sans-serif; font-size: 1rem; transition: all 0.3s; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--primary); background: rgba(255,255,255,0.1); }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.4); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        footer { background: #1a1a1a; color: white; padding: 3rem 2rem 1rem; }
+        .footer-container { max-width: 1400px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+        .footer-brand .logo { margin-bottom: 1rem; }
+        .footer-brand p { opacity: 0.7; font-size: 0.9rem; line-height: 1.7; }
+        .footer-links h4 { font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--primary); }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--primary); }
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s; }
+        .social-links a:hover { background: var(--primary); transform: translateY(-3px); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center; opacity: 0.6; font-size: 0.9rem; }
+        .cart-modal { position: fixed; top: 0; right: -100%; width: 100%; max-width: 450px; height: 100vh; background: white; z-index: 2000; box-shadow: -10px 0 40px rgba(0,0,0,0.1); transition: right 0.4s ease; display: flex; flex-direction: column; }
+        .cart-modal.open { right: 0; }
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; opacity: 0; visibility: hidden; transition: all 0.3s; }
+        .cart-overlay.open { opacity: 1; visibility: visible; }
+        .cart-header { padding: 1.5rem 2rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .cart-header h3 { font-size: 1.3rem; }
+        .close-cart { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .close-cart:hover { background: var(--light); }
+        .cart-items { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; }
+        .cart-empty { text-align: center; padding: 3rem 0; color: var(--gray); }
+        .cart-empty i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+        .cart-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #eee; }
+        .cart-item-image { width: 70px; height: 70px; background: var(--light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+        .cart-item-info p { color: var(--gray); font-size: 0.85rem; }
+        .cart-item-price { font-weight: 700; color: var(--primary); }
+        .cart-footer { padding: 1.5rem 2rem; border-top: 1px solid #eee; background: var(--light); }
+        .cart-total { display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 1.1rem; }
+        .cart-total strong { font-size: 1.3rem; color: var(--primary); }
+        .checkout-btn { width: 100%; padding: 1rem; background: var(--primary); color: white; border: none; border-radius: 12px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; }
+        .checkout-btn:hover { background: var(--primary-dark); }
+        .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--secondary); color: white; padding: 1rem 2rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 3000; opacity: 0; transition: all 0.4s ease; display: flex; align-items: center; gap: 0.8rem; }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast i { color: var(--success); }
+        .order-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2500; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s; padding: 1rem; }
+        .order-modal.open { opacity: 1; visibility: visible; }
+        .order-modal-content { background: white; border-radius: 25px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2.5rem; position: relative; transform: scale(0.9); transition: transform 0.3s; }
+        .order-modal.open .order-modal-content { transform: scale(1); }
+        .order-modal h2 { font-family: 'Playfair Display', serif; margin-bottom: 0.5rem; }
+        .order-modal > div > p { color: var(--gray); margin-bottom: 2rem; }
+        .order-summary { background: var(--light); border-radius: 15px; padding: 1.5rem; margin-bottom: 2rem; }
+        .order-summary h4 { margin-bottom: 1rem; font-size: 1rem; }
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .summary-total { display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #ddd; font-weight: 700; font-size: 1.1rem; }
+        .live-indicator { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(0,184,148,0.1); color: var(--success); padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; }
+        .live-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulse 2s infinite; }
+        @media (max-width: 1024px) { .hero-container, .delivery-container, .contact-container { grid-template-columns: 1fr; gap: 3rem; } .hero-content { text-align: center; } .hero-content p { margin: 0 auto 2rem; } .hero-badges, .hero-buttons { justify-content: center; } .hero-image { order: -1; } .step:not(:last-child) .step-number::after { display: none; } }
+        @media (max-width: 768px) { .nav-links { position: fixed; top: 80px; left: -100%; width: 100%; height: calc(100vh - 80px); background: white; flex-direction: column; padding: 2rem; transition: left 0.3s; gap: 1.5rem; } .nav-links.open { left: 0; } .mobile-menu { display: block; } .hero-content h1 { font-size: 2.5rem; } .section-header h2 { font-size: 2rem; } .floating-card { display: none; } .products-grid, .testimonials-grid { grid-template-columns: 1fr; } .cart-modal { max-width: 100%; } }
+        @media (max-width: 480px) { html { font-size: 14px; } .hero { padding: 7rem 1rem 3rem; } .hero-content h1 { font-size: 2rem; } .btn { padding: 0.8rem 1.8rem; font-size: 0.9rem; } .investor-card, .product-card, .testimonial-card { padding: 1.5rem; } }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <header id="header">
+        <nav>
+            <a href="#" class="logo">
+                <div class="logo-icon">🥚</div>
+                <div class="logo-text">Ovos <span>WAEsteves</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio" class="active">Início</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#como-funciona">Como Funciona</a></li>
+                <li><a href="#entrega">Entrega</a></li>
+                <li><a href="#investidores">Para Investidores</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li>
+                    <button class="cart-btn" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Carrinho</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-container">
+            <div class="hero-content animate">
+                <div class="live-indicator" style="margin-bottom: 1rem;">
+                    <span class="live-dot"></span>
+                    Entregas ativas em Praia Grande
+                </div>
+                <h1>Ovos Frescos do Campo <span>Para Sua Mesa</span></h1>
+                <p>Startup inovadora de distribuição de ovos frescos direto do produtor para sua casa. Qualidade premium, entrega rápida e preço justo no Litoral Paulista.</p>
+                <div class="hero-badges">
+                    <div class="badge"><i class="fas fa-leaf"></i><span>100% Natural</span></div>
+                    <div class="badge"><i class="fas fa-truck"></i><span>Entrega Rápida</span></div>
+                    <div class="badge"><i class="fas fa-award"></i><span>Qualidade Premium</span></div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#produtos" class="btn btn-primary"><i class="fas fa-shopping-basket"></i>Fazer Pedido</a>
+                    <a href="#investidores" class="btn btn-secondary"><i class="fas fa-chart-line"></i>Sou Investidor</a>
+                    <a href="https://wa.me/5513999999999?text=Olá! Gostaria de fazer um pedido de ovos." class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+                </div>
+            </div>
+            <div class="hero-image animate">
+                <div class="hero-egg">🥚</div>
+                <div class="floating-card card-1">
+                    <i class="fas fa-users"></i>
+                    <div><strong>500+</strong>Clientes satisfeitos</div>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-star"></i>
+                    <div><strong>4.9/5</strong>Avaliação média</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="investors" id="investidores">
+        <div class="investors-container">
+            <div class="section-header animate">
+                <h2>Oportunidade de Investimento</h2>
+                <p>Faça parte da revolução da distribuição de ovos no Litoral Paulista. Mercado em crescimento com alto potencial de retorno.</p>
+            </div>
+            <div class="investor-grid">
+                <div class="investor-card animate">
+                    <div class="icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Mercado em Expansão</h3>
+                    <div class="metric">R$ 2.5Bi</div>
+                    <p>Mercado de ovos no estado de São Paulo com crescimento anual de 8% e demanda crescente por produtos locais e frescos.</p>
+                </div>
+                <div class="investor-card animate">
+                    <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Cobertura Estratégica</h3>
+                    <div class="metric">15+</div>
+                    <p>Cidades atendidas na região do Litoral Paulista, com foco em Praia Grande e região metropolitana.</p>
+                </div>
+                <div class="investor-card animate">
+                    <div class="icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Modelo Escalável</h3>
+                    <div class="metric">300%</div>
+                    <p>Crescimento projetado nos próximos 24 meses com expansão para outras regiões do estado.</p>
+                </div>
+                <div class="investor-card animate">
+                    <div class="icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Parcerias Sólidas</h3>
+                    <div class="metric">20+</div>
+                    <p>Produtores rurais parceiros garantindo fornecimento constante e preços competitivos.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#contato" class="btn btn-primary" style="font-size: 1.1rem; padding: 1.2rem 3rem;"><i class="fas fa-envelope"></i>Quero Investir</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="produtos">
+        <div class="products-container">
+            <div class="section-header animate">
+                <h2>Nossos Produtos</h2>
+                <p>Escolha a quantidade ideal para sua família. Todos os ovos são selecionados e embalados com cuidado.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card animate">
+                    <span class="product-badge">Mais Vendido</span>
+                    <div class="product-image">🥚</div>
+                    <div class="product-info">
+                        <h3>Ovos Brancos - 30 Unidades</h3>
+                        <p>Ovos brancos frescos, classe A, embalagem com 30 unidades.</p>
+                        <div class="product-footer">
+                            <div class="price">R$ 18,90 <span>/ cx</span></div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('branco30', -1)">-</button>
+                                <span id="qty-branco30">0</span>
+                                <button onclick="updateQuantity('branco30', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card animate">
+                    <div class="product-image">🥚</div>
+                    <div class="product-info">
+                        <h3>Ovos Vermelhos - 30 Unidades</h3>
+                        <p>Ovos caipiras vermelhos, nutritivos e saborosos, 30 unidades.</p>
+                        <div class="product-footer">
+                            <div class="price">R$ 22,90 <span>/ cx</span></div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('vermelho30', -1)">-</button>
+                                <span id="qty-vermelho30">0</span>
+                                <button onclick="updateQuantity('vermelho30', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card animate">
+                    <span class="product-badge organic">Orgânico</span>
+                    <div class="product-image">🥚</div>
+                    <div class="product-info">
+                        <h3>Ovos Orgânicos - 12 Unidades</h3>
+                        <p>Ovos de galinhas criadas em sistema orgânico certificado.</p>
+                        <div class="product-footer">
+                            <div class="price">R$ 16,90 <span>/ cx</span></div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('organico12', -1)">-</button>
+                                <span id="qty-organico12">0</span>
+                                <button onclick="updateQuantity('organico12', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card animate">
+                    <div class="product-image">🥚</div>
+                    <div class="product-info">
+                        <h3>Ovos de Codorna - 24 Unidades</h3>
+                        <p>Ovos de codorna frescos, ricos em nutrientes, 24 unidades.</p>
+                        <div class="product-footer">
+                            <div class="price">R$ 14,90 <span>/ cx</span></div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('codorna24', -1)">-</button>
+                                <span id="qty-codorna24">0</span>
+                                <button onclick="updateQuantity('codorna24', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card animate">
+                    <div class="product-image">📦</div>
+                    <div class="product-info">
+                        <h3>Kit Família - 60 Unidades</h3>
+                        <p>Combo econômico com 60 ovos brancos para famílias grandes.</p>
+                        <div class="product-footer">
+                            <div class="price">R$ 34,90 <span>/ kit</span></div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('kit60', -1)">-</button>
+                                <span id="qty-kit60">0</span>
+                                <button onclick="updateQuantity('kit60', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card animate">
+                    <span class="product-badge">Novo</span>
+                    <div class="product-image">🥚</div>
+                    <div class="product-info">
+                        <h3>Ovos Caipiras - 20 Unidades</h3>
+                        <p>Ovos de galinhas caipiras livres, sabor caseiro incomparável.</p>
+                        <div class="product-footer">
+                            <div class="price">R$ 19,90 <span>/ cx</span></div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('caipira20', -1)">-</button>
+                                <span id="qty-caipira20">0</span>
+                                <button onclick="updateQuantity('caipira20', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="como-funciona">
+        <div class="steps-container">
+            <div class="section-header animate">
+                <h2>Como Funciona</h2>
+                <p>Em poucos passos, seus ovos frescos chegam até você</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step animate">
+                    <div class="step-number">1</div>
+                    <h3>Escolha seus Produtos</h3>
+                    <p>Navegue pelo nosso catálogo e selecione os ovos de sua preferência e quantidade desejada.</p>
+                </div>
+                <div class="step animate">
+                    <div class="step-number">2</div>
+                    <h3>Faça seu Pedido</h3>
+                    <p>Adicione ao carrinho, informe seu endereço em Praia Grande ou região e escolha a forma de pagamento.</p>
+                </div>
+                <div class="step animate">
+                    <div class="step-number">3</div>
+                    <h3>Preparação Rápida</h3>
+                    <p>Selecionamos os ovos mais frescos e preparamos seu pedido com todo cuidado e higiene.</p>
+                </div>
+                <div class="step animate">
+                    <div class="step-number">4</div>
+                    <h3>Entrega em Casa</h3>
+                    <p>Receba seus ovos fresquinhos no conforto da sua casa, no dia e horário agendado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="delivery" id="entrega">
+        <div class="delivery-container">
+            <div class="delivery-info animate">
+                <h2>Área de Entrega</h2>
+                <p>Atendemos toda a região do Litoral Paulista com entrega rápida e segura. Confira se sua cidade está na nossa área de cobertura.</p>
+                <div class="delivery-features">
+                    <div class="feature">
+                        <i class="fas fa-shipping-fast"></i>
+                        <div><strong>Entrega no Mesmo Dia</strong><span>Para pedidos até às 14h em Praia Grande</span></div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <div><strong>Embalagem Segura</strong><span>Proteção especial para transporte dos ovos</span></div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div><strong>Frete Grátis</strong><span>Em compras acima de R$ 50,00</span></div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <div><strong>Horários Flexíveis</strong><span>Escolha o melhor horário para receber</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="delivery-map animate">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Região do Litoral Paulista</p>
+                    <div class="cities-list">
+                        <span class="city-tag">Praia Grande</span>
+                        <span class="city-tag">Santos</span>
+                        <span class="city-tag">São Vicente</span>
+                        <span class="city-tag">Guarujá</span>
+                        <span class="city-tag">Cubatão</span>
+                        <span class="city-tag">Mongaguá</span>
+                        <span class="city-tag">Itanhaém</span>
+                        <span class="city-tag">Peruíbe</span>
+                        <span class="city-tag">Bertioga</span>
+                        <span class="city-tag">Ilha Comprida</span>
+                        <span class="city-tag">Iguape</span>
+                        <span class="city-tag">Cananéia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <div class="section-header animate">
+                <h2>O que Nossos Clientes Dizem</h2>
+                <p>A satisfação dos nossos clientes é nossa maior conquista</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Os melhores ovos que já comprei! Sempre frescos e a entrega é super rápida. Recomendo a todos em Praia Grande."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-info"><strong>Maria Clara</strong><span>Praia Grande - SP</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Uso para minha padaria e a qualidade é consistente. Nunca tive problemas com ovos quebrados. Serviço excelente!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JS</div>
+                        <div class="author-info"><strong>João Silva</strong><span>Santos - SP</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p class="testimonial-text">"Adoro os ovos orgânicos! Dá pra sentir a diferença no sabor. O atendimento pelo WhatsApp é muito prático."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AP</div>
+                        <div class="author-info"><strong>Ana Paula</strong><span>Guarujá - SP</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contato">
+        <div class="contact-container">
+            <div class="contact-info animate">
+                <h2>Fale Conosco</h2>
+                <p>Estamos prontos para atender você. Entre em contato para fazer pedidos, tirar dúvidas ou conhecer nossa proposta de investimento.</p>
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <i class="fab fa-whatsapp"></i>
+                        <div><strong>WhatsApp</strong><span>(13) 99999-9999</span></div>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <div><strong>E-mail</strong><span>contato@ovoswaesteves.com.br</span></div>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><strong>Endereço</strong><span>Praia Grande - SP, Litoral Paulista</span></div>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-clock"></i>
+                        <div><strong>Horário</strong><span>Seg a Sáb: 7h às 19h | Dom: 8h às 14h</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form animate">
+                <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" name="name" placeholder="Seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefone / WhatsApp</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(13) 99999-9999" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Assunto</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Selecione...</option>
+                            <option value="pedido">Fazer Pedido</option>
+                            <option value="investimento">Proposta de Investimento</option>
+                            <option value="parceria">Parceria Comercial</option>
+                            <option value="duvida">Dúvida</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" name="message" placeholder="Como podemos ajudar?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon" style="width: 40px; height: 40px; font-size: 1.2rem;">🥚</div>
+                        <div class="logo-text" style="font-size: 1.2rem;">Ovos <span>WAEsteves</span></div>
+                    </a>
+                    <p>Startup inovadora de distribuição de ovos frescos no Litoral Paulista. Qualidade, praticidade e compromisso com nossos clientes e investidores.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="#como-funciona">Como Funciona</a></li>
+                        <li><a href="#entrega">Área de Entrega</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Para Investidores</h4>
+                    <ul>
+                        <li><a href="#investidores">Oportunidade</a></li>
+                        <li><a href="#contato">Proposta</a></li>
+                        <li><a href="#">Pitch Deck</a></li>
+                        <li><a href="#">Métricas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#contato">Fale Conosco</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Ovos WAEsteves. Todos os direitos reservados. Desenvolvido com ❤️ no Litoral Paulista.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Seu Carrinho</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Seu carrinho está vazio</p>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;">Adicione produtos para fazer seu pedido</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <strong id="cartTotal">R$ 0,00</strong>
+            </div>
+            <button class="checkout-btn" onclick="openOrderModal()">
+                <i class="fas fa-check-circle"></i> Finalizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <div class="order-modal" id="orderModal">
+        <div class="order-modal-content">
+            <button class="close-cart" onclick="closeOrderModal()" style="position: absolute; top: 1rem; right: 1rem;"><i class="fas fa-times"></i></button>
+            <h2>Finalizar Pedido</h2>
+            <p>Complete seus dados para entrega</p>
+            <div class="order-summary" id="orderSummary">
+                <h4>Resumo do Pedido</h4>
+                <div id="summaryItems"></div>
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span id="summaryTotal">R$ 0,00</span>
+                </div>
+            </div>
+            <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="orderName" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label>Telefone / WhatsApp</label>
+                    <input type="tel" id="orderPhone" placeholder="(13) 99999-9999" required>
+                </div>
+                <div class="form-group">
+                    <label>Endereço Completo</label>
+                    <input type="text" id="orderAddress" placeholder="Rua, número, bairro" required>
+                </div>
+                <div class="form-group">
+                    <label>Cidade</label>
+                    <select id="orderCity" required>
+                        <option value="">Selecione...</option>
+                        <option value="Praia Grande">Praia Grande</option>
+                        <option value="Santos">Santos</option>
+                        <option value="São Vicente">São Vicente</option>
+                        <option value="Guarujá">Guarujá</option>
+                        <option value="Cubatão">Cubatão</option>
+                        <option value="Mongaguá">Mongaguá</option>
+                        <option value="Itanhaém">Itanhaém</option>
+                        <option value="Peruíbe">Peruíbe</option>
+                        <option value="Bertioga">Bertioga</option>
+                        <option value="Outra">Outra (especificar)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Forma de Pagamento</label>
+                    <select id="orderPayment" required>
+                        <option value="">Selecione...</option>
+                        <option value="pix">PIX</option>
+                        <option value="dinheiro">Dinheiro na entrega</option>
+                        <option value="cartao">Cartão na entrega</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Observações</label>
+                    <textarea id="orderNotes" placeholder="Alguma observação especial?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fab fa-whatsapp"></i> Enviar Pedido via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Item adicionado ao carrinho!</span>
+    </div>
+    <script>
+        const products = {
+            branco30: { name: 'Ovos Brancos - 30 Unidades', price: 18.90, emoji: '🥚' },
+            vermelho30: { name: 'Ovos Vermelhos - 30 Unidades', price: 22.90, emoji: '🥚' },
+            organico12: { name: 'Ovos Orgânicos - 12 Unidades', price: 16.90, emoji: '🥚' },
+            codorna24: { name: 'Ovos de Codorna - 24 Unidades', price: 14.90, emoji: '🥚' },
+            kit60: { name: 'Kit Família - 60 Unidades', price: 34.90, emoji: '📦' },
+            caipira20: { name: 'Ovos Caipiras - 20 Unidades', price: 19.90, emoji: '🥚' }
+        };
+
+        let cart = {};
+
+        function updateQuantity(productId, change) {
+            if (!cart[productId]) cart[productId] = 0;
+            cart[productId] += change;
+            if (cart[productId] < 0) cart[productId] = 0;
+            document.getElementById('qty-' + productId).textContent = cart[productId];
+            updateCartUI();
+            if (change > 0 && cart[productId] > 0) {
+                showToast(products[productId].name + ' adicionado!');
+            }
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cartItems');
+            const cartFooter = document.getElementById('cartFooter');
+            const cartCount = document.getElementById('cartCount');
+            let totalItems = 0;
+            let totalPrice = 0;
+            let hasItems = false;
+            let html = '';
+            for (const [id, qty] of Object.entries(cart)) {
+                if (qty > 0) {
+                    hasItems = true;
+                    totalItems += qty;
+                    totalPrice += products[id].price * qty;
+                    html += '<div class="cart-item"><div class="cart-item-image">' + products[id].emoji + '</div><div class="cart-item-info"><h4>' + products[id].name + '</h4><p>Qtd: ' + qty + '</p></div><div class="cart-item-price">R$ ' + (products[id].price * qty).toFixed(2).replace('.', ',') + '</div></div>';
+                }
+            }
+            if (hasItems) {
+                cartItems.innerHTML = html;
+                cartFooter.style.display = 'block';
+            } else {
+                cartItems.innerHTML = '<div class="cart-empty"><i class="fas fa-shopping-basket"></i><p>Seu carrinho está vazio</p><p style="font-size: 0.85rem; margin-top: 0.5rem;">Adicione produtos para fazer seu pedido</p></div>';
+                cartFooter.style.display = 'none';
+            }
+            cartCount.textContent = totalItems;
+            document.getElementById('cartTotal').textContent = 'R$ ' + totalPrice.toFixed(2).replace('.', ',');
+        }
+
+        function toggleCart() {
+            document.getElementById('cartModal').classList.toggle('open');
+            document.getElementById('cartOverlay').classList.toggle('open');
+            document.body.style.overflow = document.getElementById('cartModal').classList.contains('open') ? 'hidden' : '';
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function openOrderModal() {
+            toggleCart();
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            let summaryHtml = '';
+            let totalPrice = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                if (qty > 0) {
+                    totalPrice += products[id].price * qty;
+                    summaryHtml += '<div class="summary-item"><span>' + products[id].name + ' x' + qty + '</span><span>R$ ' + (products[id].price * qty).toFixed(2).replace('.', ',') + '</span></div>';
+                }
+            }
+            document.getElementById('summaryItems').innerHTML = summaryHtml;
+            document.getElementById('summaryTotal').textContent = 'R$ ' + totalPrice.toFixed(2).replace('.', ',');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('orderName').value;
+            const phone = document.getElementById('orderPhone').value;
+            const address = document.getElementById('orderAddress').value;
+            const city = document.getElementById('orderCity').value;
+            const payment = document.getElementById('orderPayment').value;
+            const notes = document.getElementById('orderNotes').value;
+            let message = '*Novo Pedido - Ovos WAEsteves*%0A%0A';
+            message += '*Cliente:* ' + name + '%0A';
+            message += '*Telefone:* ' + phone + '%0A';
+            message += '*Endereço:* ' + address + '%0A';
+            message += '*Cidade:* ' + city + '%0A';
+            message += '*Pagamento:* ' + payment + '%0A';
+            if (notes) message += '*Observações:* ' + notes + '%0A';
+            message += '%0A*Itens do Pedido:*%0A';
+            let total = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                if (qty > 0) {
+                    const itemTotal = products[id].price * qty;
+                    total += itemTotal;
+                    message += '• ' + products[id].name + ' x' + qty + ' = R$ ' + itemTotal.toFixed(2).replace('.', ',') + '%0A';
+                }
+            }
+            message += '%0A*Total do Pedido: R$ ' + total.toFixed(2).replace('.', ',') + '*';
+            window.open('https://wa.me/5513999999999?text=' + message, '_blank');
+            closeOrderModal();
+            cart = {};
+            for (const id of Object.keys(products)) {
+                document.getElementById('qty-' + id).textContent = '0';
+            }
+            updateCartUI();
+            showToast('Pedido enviado com sucesso!');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            let waMessage = '*Novo Contato - Ovos WAEsteves*%0A%0A';
+            waMessage += '*Nome:* ' + name + '%0A';
+            waMessage += '*E-mail:* ' + email + '%0A';
+            waMessage += '*Telefone:* ' + phone + '%0A';
+            waMessage += '*Assunto:* ' + subject + '%0A';
+            waMessage += '*Mensagem:* ' + message;
+            window.open('https://wa.me/5513999999999?text=' + waMessage, '_blank');
+            document.getElementById('contactForm').reset();
+            showToast('Mensagem enviada com sucesso!');
+        }
+
+        // Scroll animations
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Active nav link
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>
